@@ -1,0 +1,18 @@
+{
+  "name": "anti-ai-slop",
+  "version": "1.0.0",
+  "description": "Removes the defaults nobody chose from AI-assisted writing, code, UI and reports.",
+  "icon": "assets/icon.png",
+  "author": {
+    "name": "Mohamad Liyaghi"
+  },
+  "homepage": "https://github.com/mohamad-liyaghi/personal-anti-ai-slop",
+  "repository": "https://github.com/mohamad-liyaghi/personal-anti-ai-slop",
+  "license": "MIT",
+  "keywords": [
+    "writing",
+    "code-review",
+    "design",
+    "skill"
+  ]
+}

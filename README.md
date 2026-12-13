@@ -6,7 +6,15 @@ A skill for coding agents that removes the defaults nobody chose: the "Great que
 
 ## Install
 
-Claude Code, as a personal skill available in every project:
+Claude Code, as a plugin:
+
+```
+/plugin install anti-ai-slop --marketplace mohamad-liyaghi/personal-anti-ai-slop
+```
+
+On Claude Code older than 2.1.275, add the marketplace first with `/plugin marketplace add mohamad-liyaghi/personal-anti-ai-slop`, then run `/plugin install anti-ai-slop@personal-anti-ai-slop`.
+
+Claude Code, as a plain skill available in every project:
 
 ```sh
 git clone --depth 1 https://github.com/mohamad-liyaghi/personal-anti-ai-slop.git /tmp/anti-ai-slop && mkdir -p ~/.claude/skills && cp -r /tmp/anti-ai-slop/skills/anti-ai-slop ~/.claude/skills/
@@ -68,6 +76,8 @@ AGENTS.md                           generated: one file for agents that read AGE
 adapters/cursor/anti-ai-slop.mdc    generated: Cursor rule
 adapters/copilot/                   generated: Copilot instructions
 scripts/build-adapters              writes the generated files from SKILL.md
+.claude-plugin/                     plugin and marketplace manifests
+assets/                             banner and icon: PNGs and their SVG sources
 ```
 
 ## Changing it

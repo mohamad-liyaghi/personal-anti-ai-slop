@@ -1,0 +1,14 @@
+{
+  "name": "personal-anti-ai-slop",
+  "description": "One skill that removes AI slop from writing, code, UI and reports.",
+  "owner": {
+    "name": "Mohamad Liyaghi"
+  },
+  "plugins": [
+    {
+      "name": "anti-ai-slop",
+      "source": "./",
+      "description": "Removes the defaults nobody chose from AI-assisted writing, code, UI and reports."
+    }
+  ]
+}
