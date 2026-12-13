@@ -9,13 +9,14 @@ permissions:
   contents: read
 
 jobs:
-  adapters:
+  check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Adapters match SKILL.md and SKILL.md is within budget
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Generated files match SKILL.md and SKILL.md is within budget
         run: python3 scripts/build-adapters --check
-      - name: Plugin manifests are valid JSON
-        run: |
-          python3 -m json.tool .claude-plugin/plugin.json > /dev/null
-          python3 -m json.tool .claude-plugin/marketplace.json > /dev/null
+      - name: Installer tests
+        run: npm test
