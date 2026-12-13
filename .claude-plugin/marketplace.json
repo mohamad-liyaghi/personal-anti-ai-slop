@@ -1,6 +1,6 @@
 {
   "name": "personal-anti-ai-slop",
-  "description": "One skill that removes AI slop from writing, code, UI and reports.",
+  "description": "A skill for coding agents that finds and fixes generic AI habits in their text, code and UI.",
   "owner": {
     "name": "Mohamad Liyaghi"
   },
@@ -8,7 +8,7 @@
     {
       "name": "anti-ai-slop",
       "source": "./",
-      "description": "Removes the defaults nobody chose from AI-assisted writing, code, UI and reports."
+      "description": "A skill for coding agents that finds and fixes generic AI habits in their text, code and UI."
     }
   ]
 }

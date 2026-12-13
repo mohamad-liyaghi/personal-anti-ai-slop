@@ -1,0 +1,19 @@
+{
+  "name": "anti-ai-slop",
+  "version": "1.1.0",
+  "description": "A skill for coding agents that finds and fixes generic AI habits in their text, code and UI.",
+  "author": "Mohamad Liyaghi",
+  "license": "MIT",
+  "homepage": "https://github.com/mohamad-liyaghi/personal-anti-ai-slop",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mohamad-liyaghi/personal-anti-ai-slop.git"
+  },
+  "keywords": [
+    "agent-skills",
+    "ai-slop",
+    "code-review",
+    "writing",
+    "design"
+  ]
+}
