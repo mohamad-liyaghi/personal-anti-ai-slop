@@ -1,6 +1,6 @@
 # Agent icons
 
-Each mark belongs to its owner and appears here only to show which agents the skill works with. Every icon is a single-colour copy of the owner's own artwork, shapes unchanged. The `-dark` file is the same mark in a light colour for GitHub's dark theme. Every SVG has a square viewBox fitted to the mark, so the icons render at one size.
+Each mark belongs to its owner and appears here only to show which agents the skill works with. Every icon is a copy of the owner's own artwork in one grey (`#7d8590`), shapes unchanged. That grey has at least 3:1 contrast on both GitHub themes, so one file serves both. Every SVG has a square viewBox fitted to the mark, so the icons render at one size.
 
 | Agent | Files | Source |
 |---|---|---|
@@ -21,6 +21,6 @@ Each mark belongs to its owner and appears here only to show which agents the sk
 | Continue | `continue.svg` | https://github.com/continuedev/continue/blob/main/extensions/intellij/src/main/resources/META-INF/pluginIcon.svg, without its grey circle |
 | Zed | `zed.svg` | Simple Icons, `zedindustries` (from https://github.com/zed-industries/zed): https://simpleicons.org/?q=zedindustries |
 | skills.sh | `skills-sh.svg` | Simple Icons, `vercel` (from https://vercel.com/geist/brands), the same triangle as https://skills.sh/favicon.ico |
-| Any agent that reads AGENTS.md | `agents-md.png`, `agents-md-dark.png` | https://github.com/agentsmd/agents.md/tree/main/public (`favicon-light.png`, `favicon-dark.png`) |
+| Any agent that reads AGENTS.md | `agents-md.png` | https://github.com/agentsmd/agents.md/tree/main/public (`favicon-light.png`, recoloured) |
 
 Simple Icons data is CC0. That covers the SVG paths, not the trademarks they depict.
