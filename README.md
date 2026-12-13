@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png">
-  <img src="assets/banner-light.png" width="100%" alt="Left: a padded marketing sentence and a try/except that catches every Exception, with the tells underlined. Right: the same sentence cut to one plain line and the except narrowed to UserNotFound.">
+  <img src="assets/banner-light.png" width="100%" alt="A padded sentence with the padding struck through. What is left reads: you can export invoices as CSV from the Billing page.">
 </picture>
 
 # Anti-AI-slop skill for coding agents
