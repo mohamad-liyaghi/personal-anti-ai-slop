@@ -1,93 +1,205 @@
-# anti-ai-slop
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png">
+  <img src="assets/banner-light.png" width="100%" alt="Left: a padded marketing sentence and a try/except that catches every Exception, with the tells underlined. Right: the same sentence cut to one plain line and the except narrowed to UserNotFound.">
+</picture>
 
-A skill for coding agents that removes the defaults nobody chose: the "Great question!" opener, the `except Exception: pass`, the purple gradient on a page whose brand is not purple, the report longer than the change. It covers writing, code, UI and process, and asks one question of every pattern: who chose this, and why here?
+# Anti-AI-slop skill for coding agents
 
-![A paragraph of marketing copy with each slop phrase struck through in red, leaving "export invoices in one click."](assets/banner.png)
+This is a skill for Claude Code, Codex, Cursor and other coding agents. It lists the habits that make AI output easy to spot, such as opening a reply with "Great question!" or catching every exception and ignoring it, and tells the agent what to write instead.
+
+[Claude Code](#claude-code) · [Codex](#codex) · [Cursor](#cursor) · [Gemini CLI](#gemini-cli) · [GitHub Copilot](#github-copilot) · [Windsurf](#windsurf) · [Cline](#cline) · [Kimi Code CLI](#kimi-code-cli) · [Qoder](#qoder) · [Antigravity](#antigravity) · [OpenCode](#opencode) · [Amp](#amp) · [Qwen Code](#qwen-code) · [Aider](#aider) · [Continue](#continue) · [Zed](#zed) · [skills.sh](#skillssh) · [Any other agent](#any-other-agent)
+
+```sh
+npx github:mohamad-liyaghi/personal-anti-ai-slop
+```
+
+The installer asks which agents you use and whether to install for this project or for every project, then copies the files. It needs Node 18 or later and nothing else.
+
+## Before and after
+
+A status report after a one-line fix:
+
+```diff
+- ## ✅ Summary
+- Successfully implemented a robust fix for the login issue! 🎉
+- All tests pass and everything works seamlessly.
++ Login accepts emails with a plus sign. test_login_plus_address passes.
++ Not tested: the mobile app.
+```
+
+Loading a config file:
+
+```diff
+  def load_config(path):
+-     try:
+-         with open(path) as f:
+-             return json.load(f)
+-     except Exception as e:
+-         print(f"Error loading config: {e}")
+-         return {}
++     with open(path) as f:
++         return json.load(f)
+```
+
+A missing or broken config file now stops the program with a clear error instead of running it with no settings.
 
 ## Install
 
-Claude Code, as a plugin:
+Every `npx` line below installs into the current project. Add `--global` to install for every project.
 
-```
-/plugin install anti-ai-slop --marketplace mohamad-liyaghi/personal-anti-ai-slop
-```
-
-On Claude Code older than 2.1.275, add the marketplace first with `/plugin marketplace add mohamad-liyaghi/personal-anti-ai-slop`, then run `/plugin install anti-ai-slop@personal-anti-ai-slop`.
-
-Claude Code, as a plain skill available in every project:
+### Claude Code
 
 ```sh
-git clone --depth 1 https://github.com/mohamad-liyaghi/personal-anti-ai-slop.git /tmp/anti-ai-slop && mkdir -p ~/.claude/skills && cp -r /tmp/anti-ai-slop/skills/anti-ai-slop ~/.claude/skills/
+claude plugin marketplace add mohamad-liyaghi/personal-anti-ai-slop
+claude plugin install anti-ai-slop@personal-anti-ai-slop
 ```
 
-For one project only, copy the same folder into that project's `.claude/skills/`.
-
-Codex and other agents that read `AGENTS.md`, from your project root (appends to an existing file):
+### Codex
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/mohamad-liyaghi/personal-anti-ai-slop/main/AGENTS.md >> AGENTS.md
+codex plugin marketplace add mohamad-liyaghi/personal-anti-ai-slop
+codex plugin add anti-ai-slop@personal-anti-ai-slop
 ```
 
-Cursor:
+### Cursor
+
+```sh
+npx github:mohamad-liyaghi/personal-anti-ai-slop --agent cursor
+```
+
+To have it as a rule that loads on every task instead:
 
 ```sh
 curl -fsSL --create-dirs -o .cursor/rules/anti-ai-slop.mdc https://raw.githubusercontent.com/mohamad-liyaghi/personal-anti-ai-slop/main/adapters/cursor/anti-ai-slop.mdc
 ```
 
-GitHub Copilot (appends to an existing file):
+### Gemini CLI
+
+```sh
+gemini extensions install https://github.com/mohamad-liyaghi/personal-anti-ai-slop
+```
+
+### GitHub Copilot
+
+```sh
+npx github:mohamad-liyaghi/personal-anti-ai-slop --agent copilot
+```
+
+To add it to your repository instructions instead:
 
 ```sh
 mkdir -p .github && curl -fsSL https://raw.githubusercontent.com/mohamad-liyaghi/personal-anti-ai-slop/main/adapters/copilot/copilot-instructions.md >> .github/copilot-instructions.md
 ```
 
-## Example
+### Windsurf
 
-An agent's status report after a one-line fix, before and after the skill:
-
-```diff
-- ## ✅ Summary
-- Successfully implemented a robust, comprehensive fix for the login issue! 🎉
-- All tests pass and everything works seamlessly.
-- Let me know if you'd like any further improvements!
-+ Login accepts emails with a plus sign. Proof: test_login_plus_address passes.
-+ Not run: the mobile app.
+```sh
+npx github:mohamad-liyaghi/personal-anti-ai-slop --agent windsurf
 ```
 
-## How it stays light
+To have it as an always-on rule instead:
 
-`SKILL.md` is the only file read on every task. It holds twenty one-line rules and a one-pass self-review, about 1,000 tokens, and CI fails if it grows past 4 KB.
-
-The detail lives in four reference pages of 11 to 16 KB, and the agent loads one only when the work calls for it: `writing.md` for prose, `code.md` for a diff, `design.md` for a screen, `process.md` for a report, a commit or a decision about how much to test. The patterns there give the tell, why it hurts, the fix, and a before and after, ordered from the patterns that break trust to the ones that only look careless.
-
-Cursor, Copilot and `AGENTS.md` load everything up front, so their versions carry the same rules and link to the reference pages instead of including them.
-
-## Keep your brand
-
-A tell is a default, not a choice. A purple gradient is slop on a page where nobody picked purple and correct on a page whose brand colour is purple. The same holds for emoji in a playful product's copy, or a catch-all error handler at a real boundary.
-
-The skill tells the agent to ask who chose a thing before removing it. Your instructions, your style guide, your design system and the conventions already in your code rank above its rules.
-
-## Layout
-
-```
-skills/anti-ai-slop/SKILL.md        the entry point an agent loads
-skills/anti-ai-slop/references/     writing, code, design and process patterns
-AGENTS.md                           generated: one file for agents that read AGENTS.md
-adapters/cursor/anti-ai-slop.mdc    generated: Cursor rule
-adapters/copilot/                   generated: Copilot instructions
-scripts/build-adapters              writes the generated files from SKILL.md
-.claude-plugin/                     plugin and marketplace manifests
-assets/                             banner and icon: PNGs and their SVG sources
+```sh
+curl -fsSL --create-dirs -o .windsurf/rules/anti-ai-slop.md https://raw.githubusercontent.com/mohamad-liyaghi/personal-anti-ai-slop/main/adapters/windsurf/anti-ai-slop.md
 ```
 
-## Changing it
+### Cline
 
-Edit `SKILL.md` or a reference page. After a change to `SKILL.md`, run `scripts/build-adapters` to regenerate the adapters; CI runs it with `--check` and fails on a stale file.
+```sh
+npx github:mohamad-liyaghi/personal-anti-ai-slop --agent cline
+```
 
-## Acknowledgements
+To have it as a rule instead:
 
-The patterns draw on [anti-slop](https://github.com/miqdadbadjuber/anti-slop) (MIT), Wikipedia's [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) by WikiProject AI Cleanup, and the [humanizer](https://github.com/blader/humanizer) skill (MIT) built on that page. The text here is original. The banner uses IBM Plex, under the SIL Open Font License 1.1.
+```sh
+curl -fsSL --create-dirs -o .clinerules/anti-ai-slop.md https://raw.githubusercontent.com/mohamad-liyaghi/personal-anti-ai-slop/main/adapters/cline/anti-ai-slop.md
+```
+
+### Kimi Code CLI
+
+```sh
+npx github:mohamad-liyaghi/personal-anti-ai-slop --agent kimi
+```
+
+### Qoder
+
+```sh
+npx github:mohamad-liyaghi/personal-anti-ai-slop --agent qoder
+```
+
+### Antigravity
+
+```sh
+npx github:mohamad-liyaghi/personal-anti-ai-slop --agent antigravity
+```
+
+### OpenCode
+
+```sh
+npx github:mohamad-liyaghi/personal-anti-ai-slop --agent opencode
+```
+
+### Amp
+
+```sh
+npx github:mohamad-liyaghi/personal-anti-ai-slop --agent amp
+```
+
+### Qwen Code
+
+```sh
+npx github:mohamad-liyaghi/personal-anti-ai-slop --agent qwen
+```
+
+### Aider
+
+```sh
+npx github:mohamad-liyaghi/personal-anti-ai-slop --agent aider
+aider --read CONVENTIONS.md
+```
+
+### Continue
+
+```sh
+npx github:mohamad-liyaghi/personal-anti-ai-slop --agent continue
+```
+
+### Zed
+
+```sh
+npx github:mohamad-liyaghi/personal-anti-ai-slop --agent zed
+```
+
+### skills.sh
+
+```sh
+npx skills add mohamad-liyaghi/personal-anti-ai-slop
+```
+
+### Any other agent
+
+If your agent reads `AGENTS.md`, add the rules to it:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/mohamad-liyaghi/personal-anti-ai-slop/main/AGENTS.md >> AGENTS.md
+```
+
+## What's inside
+
+- [`SKILL.md`](skills/anti-ai-slop/SKILL.md): twenty one-line rules and a short check the agent runs before it hands work back. Anything you chose on purpose, such as a brand colour or a convention already in your code, ranks above these rules.
+- [`writing.md`](skills/anti-ai-slop/references/writing.md): 44 patterns in prose, docs and UI copy, each with the tell, the fix and a before and after.
+- [`code.md`](skills/anti-ai-slop/references/code.md): 36 patterns in code, comments and tests.
+- [`design.md`](skills/anti-ai-slop/references/design.md): 27 patterns in screens and visual design.
+- [`process.md`](skills/anti-ai-slop/references/process.md): 28 patterns in reports, commits and pull requests, and how much testing a change needs.
+
+The agent reads only `SKILL.md` on every task, about 1,000 tokens, and opens a reference page when the work calls for it.
+
+Every agent-specific file (`AGENTS.md`, `adapters/`, the plugin manifests) is generated from `skills/` by `scripts/build-adapters`, and CI fails if one is out of date.
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE).
+
+## Acknowledgements
+
+The patterns draw on [anti-slop](https://github.com/miqdadbadjuber/anti-slop) (MIT), whose multi-agent packaging this repository also learned from, Wikipedia's [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) by WikiProject AI Cleanup, and the [humanizer](https://github.com/blader/humanizer) skill (MIT). The text here is original. The banner is set in Source Serif 4 and JetBrains Mono, both under the SIL Open Font License 1.1.
