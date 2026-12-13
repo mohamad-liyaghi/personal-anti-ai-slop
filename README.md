@@ -246,6 +246,10 @@ Every agent-specific file (`AGENTS.md`, `adapters/`, the plugin manifests) is ge
 
 The agent reads `SKILL.md` on every task. It is about 1,000 tokens, and CI fails if it grows past 4 KB. Each reference page is 3,000 to 4,000 tokens and is read only when the task needs it: a commit message pulls in `process.md`, a React component pulls in `design.md` and `code.md`.
 
+## Contributing
+
+Found a habit the skill misses, or a rule that is wrong? See [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## License
 
 [MIT](LICENSE).
