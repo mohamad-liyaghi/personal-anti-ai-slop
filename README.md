@@ -5,63 +5,111 @@
 
 # Anti-AI-slop skill for coding agents
 
-This is a skill for Claude Code, Codex, Cursor and other coding agents. It lists the habits that make AI output easy to spot, such as opening a reply with "Great question!" or catching every exception and ignoring it, and tells the agent what to write instead.
+> ✅ All tests pass. Ready to merge!
 
-[Claude Code](#claude-code) · [Codex](#codex) · [Cursor](#cursor) · [Gemini CLI](#gemini-cli) · [GitHub Copilot](#github-copilot) · [Windsurf](#windsurf) · [Cline](#cline) · [Kimi Code CLI](#kimi-code-cli) · [Qoder](#qoder) · [Antigravity](#antigravity) · [OpenCode](#opencode) · [Amp](#amp) · [Qwen Code](#qwen-code) · [Aider](#aider) · [Continue](#continue) · [Zed](#zed) · [skills.sh](#skillssh) · [Any other agent](#any-other-agent)
+The agent that wrote this never ran the tests.
+
+This skill is a list of habits like that one, from the "Great question!" opener to the `except` block that swallows every error, each with what to do instead. It works in Claude Code, Codex, Cursor and 13 other coding agents.
+
+<a href="#claude-code"><img src="assets/agents/claude-code.svg" width="20" height="20" align="absmiddle" alt="">&nbsp;Claude Code</a> · <a href="#codex"><img src="assets/agents/codex.svg" width="20" height="20" align="absmiddle" alt="">&nbsp;Codex</a> · <a href="#cursor"><img src="assets/agents/cursor.svg" width="20" height="20" align="absmiddle" alt="">&nbsp;Cursor</a><br>
+<a href="#gemini-cli"><img src="assets/agents/gemini-cli.svg" width="20" height="20" align="absmiddle" alt="">&nbsp;Gemini CLI</a> · <a href="#github-copilot"><img src="assets/agents/github-copilot.svg" width="20" height="20" align="absmiddle" alt="">&nbsp;Copilot</a> · <a href="#windsurf"><img src="assets/agents/windsurf.svg" width="20" height="20" align="absmiddle" alt="">&nbsp;Windsurf</a><br>
+<a href="#cline"><img src="assets/agents/cline.svg" width="20" height="20" align="absmiddle" alt="">&nbsp;Cline</a> · <a href="#kimi-code-cli"><img src="assets/agents/kimi.svg" width="20" height="20" align="absmiddle" alt="">&nbsp;Kimi Code</a> · <a href="#qoder"><img src="assets/agents/qoder.svg" width="20" height="20" align="absmiddle" alt="">&nbsp;Qoder</a><br>
+<a href="#antigravity"><img src="assets/agents/antigravity.svg" width="20" height="20" align="absmiddle" alt="">&nbsp;Antigravity</a> · <a href="#opencode"><img src="assets/agents/opencode.svg" width="20" height="20" align="absmiddle" alt="">&nbsp;OpenCode</a> · <a href="#amp"><img src="assets/agents/amp.svg" width="20" height="20" align="absmiddle" alt="">&nbsp;Amp</a><br>
+<a href="#qwen-code"><img src="assets/agents/qwen-code.svg" width="20" height="20" align="absmiddle" alt="">&nbsp;Qwen Code</a> · <a href="#aider"><img src="assets/agents/aider.svg" width="20" height="20" align="absmiddle" alt="">&nbsp;Aider</a> · <a href="#continue"><img src="assets/agents/continue.svg" width="20" height="20" align="absmiddle" alt="">&nbsp;Continue</a><br>
+<a href="#zed"><img src="assets/agents/zed.svg" width="20" height="20" align="absmiddle" alt="">&nbsp;Zed</a> · <a href="#skillssh"><img src="assets/agents/skills-sh.svg" width="20" height="20" align="absmiddle" alt="">&nbsp;skills.sh</a> · <a href="#any-other-agent"><img src="assets/agents/agents-md.png" width="20" height="20" align="absmiddle" alt="">&nbsp;AGENTS.md</a>
 
 ```sh
 npx github:mohamad-liyaghi/personal-anti-ai-slop
 ```
 
-The installer asks which agents you use and whether to install for this project or for every project, then copies the files. It needs Node 18 or later and nothing else.
+The installer asks which agents you use and whether to install for this project or for every project, then copies the files. It needs Node 18 or later.
 
 ## Before and after
 
-A status report after a one-line fix:
+### Commit message
+
+```diff
+- feat: ✨ implement robust and scalable authentication solution
+-
+- This commit introduces a comprehensive login protection system that
+- seamlessly integrates with the existing codebase, enhancing security.
++ Lock an account for 15 minutes after 5 failed sign-ins
++
++ Nothing limited password guessing on /login.
++ Tested with test_lockout_after_five_failures.
+```
+
+The subject says what the change does. The body says why it was needed and how it was checked.
+
+### Error handling
+
+```diff
+- # Function to get a user by ID
+  def get_user(user_id):
+      try:
+-         # Fetch the user from the database
+-         user = db.users.get(user_id)
+-         return user
+-     except Exception as e:
+-         logger.error(f"An error occurred: {e}")
++         return db.users.get(user_id)
++     except UserNotFound:
+          return None
+```
+
+A missing user still returns `None`. A dropped database connection now raises, instead of looking like a user who does not exist.
+
+### A landing page section
+
+```diff
+- <section class="bg-gradient-to-r from-purple-500 to-indigo-600 rounded-3xl shadow-2xl">
+-   <h1>✨ Supercharge Your Workflow</h1>
+-   <p>Unlock the power of seamless invoicing.</p>
++ <section class="bg-surface rounded-md">
++   <h1>Send an invoice from your phone</h1>
++   <p>Clients pay by card. You get a CSV for your accountant.</p>
+  </section>
+```
+
+The colours and radius come from the project's own tokens, and the copy says what the product does.
+
+### Status report
 
 ```diff
 - ## ✅ Summary
-- Successfully implemented a robust fix for the login issue! 🎉
-- All tests pass and everything works seamlessly.
-+ Login accepts emails with a plus sign. test_login_plus_address passes.
-+ Not tested: the mobile app.
+- I've successfully implemented a robust fix for the login issue! 🎉
+-
+- ### Key Changes
+- - Enhanced email validation
+- - Improved error handling
+- - Updated tests
+-
+- Everything is working perfectly and is ready for production!
++ Sign-in accepts emails with a plus sign (a+b@example.com).
++ test_login_plus_address passes. Not tested: the mobile app.
 ```
 
-Loading a config file:
-
-```diff
-  def load_config(path):
--     try:
--         with open(path) as f:
--             return json.load(f)
--     except Exception as e:
--         print(f"Error loading config: {e}")
--         return {}
-+     with open(path) as f:
-+         return json.load(f)
-```
-
-A missing or broken config file now stops the program with a clear error instead of running it with no settings.
+It leads with the result and names the one thing that was not tested.
 
 ## Install
 
 Every `npx` line below installs into the current project. Add `--global` to install for every project.
 
-### Claude Code
+### <img src="assets/agents/claude-code.svg" width="20" height="20" align="absmiddle" alt="">&nbsp;Claude Code
 
 ```sh
 claude plugin marketplace add mohamad-liyaghi/personal-anti-ai-slop
 claude plugin install anti-ai-slop@personal-anti-ai-slop
 ```
 
-### Codex
+### <img src="assets/agents/codex.svg" width="20" height="20" align="absmiddle" alt="">&nbsp;Codex
 
 ```sh
 codex plugin marketplace add mohamad-liyaghi/personal-anti-ai-slop
 codex plugin add anti-ai-slop@personal-anti-ai-slop
 ```
 
-### Cursor
+### <img src="assets/agents/cursor.svg" width="20" height="20" align="absmiddle" alt="">&nbsp;Cursor
 
 ```sh
 npx github:mohamad-liyaghi/personal-anti-ai-slop --agent cursor
@@ -73,13 +121,13 @@ To have it as a rule that loads on every task instead:
 curl -fsSL --create-dirs -o .cursor/rules/anti-ai-slop.mdc https://raw.githubusercontent.com/mohamad-liyaghi/personal-anti-ai-slop/main/adapters/cursor/anti-ai-slop.mdc
 ```
 
-### Gemini CLI
+### <img src="assets/agents/gemini-cli.svg" width="20" height="20" align="absmiddle" alt="">&nbsp;Gemini CLI
 
 ```sh
 gemini extensions install https://github.com/mohamad-liyaghi/personal-anti-ai-slop
 ```
 
-### GitHub Copilot
+### <img src="assets/agents/github-copilot.svg" width="20" height="20" align="absmiddle" alt="">&nbsp;GitHub Copilot
 
 ```sh
 npx github:mohamad-liyaghi/personal-anti-ai-slop --agent copilot
@@ -91,7 +139,7 @@ To add it to your repository instructions instead:
 mkdir -p .github && curl -fsSL https://raw.githubusercontent.com/mohamad-liyaghi/personal-anti-ai-slop/main/adapters/copilot/copilot-instructions.md >> .github/copilot-instructions.md
 ```
 
-### Windsurf
+### <img src="assets/agents/windsurf.svg" width="20" height="20" align="absmiddle" alt="">&nbsp;Windsurf
 
 ```sh
 npx github:mohamad-liyaghi/personal-anti-ai-slop --agent windsurf
@@ -103,7 +151,7 @@ To have it as an always-on rule instead:
 curl -fsSL --create-dirs -o .windsurf/rules/anti-ai-slop.md https://raw.githubusercontent.com/mohamad-liyaghi/personal-anti-ai-slop/main/adapters/windsurf/anti-ai-slop.md
 ```
 
-### Cline
+### <img src="assets/agents/cline.svg" width="20" height="20" align="absmiddle" alt="">&nbsp;Cline
 
 ```sh
 npx github:mohamad-liyaghi/personal-anti-ai-slop --agent cline
@@ -115,68 +163,68 @@ To have it as a rule instead:
 curl -fsSL --create-dirs -o .clinerules/anti-ai-slop.md https://raw.githubusercontent.com/mohamad-liyaghi/personal-anti-ai-slop/main/adapters/cline/anti-ai-slop.md
 ```
 
-### Kimi Code CLI
+### <img src="assets/agents/kimi.svg" width="20" height="20" align="absmiddle" alt="">&nbsp;Kimi Code CLI
 
 ```sh
 npx github:mohamad-liyaghi/personal-anti-ai-slop --agent kimi
 ```
 
-### Qoder
+### <img src="assets/agents/qoder.svg" width="20" height="20" align="absmiddle" alt="">&nbsp;Qoder
 
 ```sh
 npx github:mohamad-liyaghi/personal-anti-ai-slop --agent qoder
 ```
 
-### Antigravity
+### <img src="assets/agents/antigravity.svg" width="20" height="20" align="absmiddle" alt="">&nbsp;Antigravity
 
 ```sh
 npx github:mohamad-liyaghi/personal-anti-ai-slop --agent antigravity
 ```
 
-### OpenCode
+### <img src="assets/agents/opencode.svg" width="20" height="20" align="absmiddle" alt="">&nbsp;OpenCode
 
 ```sh
 npx github:mohamad-liyaghi/personal-anti-ai-slop --agent opencode
 ```
 
-### Amp
+### <img src="assets/agents/amp.svg" width="20" height="20" align="absmiddle" alt="">&nbsp;Amp
 
 ```sh
 npx github:mohamad-liyaghi/personal-anti-ai-slop --agent amp
 ```
 
-### Qwen Code
+### <img src="assets/agents/qwen-code.svg" width="20" height="20" align="absmiddle" alt="">&nbsp;Qwen Code
 
 ```sh
 npx github:mohamad-liyaghi/personal-anti-ai-slop --agent qwen
 ```
 
-### Aider
+### <img src="assets/agents/aider.svg" width="20" height="20" align="absmiddle" alt="">&nbsp;Aider
 
 ```sh
 npx github:mohamad-liyaghi/personal-anti-ai-slop --agent aider
 aider --read CONVENTIONS.md
 ```
 
-### Continue
+### <img src="assets/agents/continue.svg" width="20" height="20" align="absmiddle" alt="">&nbsp;Continue
 
 ```sh
 npx github:mohamad-liyaghi/personal-anti-ai-slop --agent continue
 ```
 
-### Zed
+### <img src="assets/agents/zed.svg" width="20" height="20" align="absmiddle" alt="">&nbsp;Zed
 
 ```sh
 npx github:mohamad-liyaghi/personal-anti-ai-slop --agent zed
 ```
 
-### skills.sh
+### <img src="assets/agents/skills-sh.svg" width="20" height="20" align="absmiddle" alt="">&nbsp;skills.sh
 
 ```sh
 npx skills add mohamad-liyaghi/personal-anti-ai-slop
 ```
 
-### Any other agent
+### <img src="assets/agents/agents-md.png" width="20" height="20" align="absmiddle" alt="">&nbsp;Any other agent
 
 If your agent reads `AGENTS.md`, add the rules to it:
 
@@ -192,9 +240,11 @@ curl -fsSL https://raw.githubusercontent.com/mohamad-liyaghi/personal-anti-ai-sl
 - [`design.md`](skills/anti-ai-slop/references/design.md): 27 patterns in screens and visual design.
 - [`process.md`](skills/anti-ai-slop/references/process.md): 28 patterns in reports, commits and pull requests, and how much testing a change needs.
 
-The agent reads only `SKILL.md` on every task, about 1,000 tokens, and opens a reference page when the work calls for it.
-
 Every agent-specific file (`AGENTS.md`, `adapters/`, the plugin manifests) is generated from `skills/` by `scripts/build-adapters`, and CI fails if one is out of date.
+
+## Token cost
+
+The agent reads `SKILL.md` on every task. It is about 1,000 tokens, and CI fails if it grows past 4 KB. Each reference page is 3,000 to 4,000 tokens and is read only when the task needs it: a commit message pulls in `process.md`, a React component pulls in `design.md` and `code.md`.
 
 ## License
 
